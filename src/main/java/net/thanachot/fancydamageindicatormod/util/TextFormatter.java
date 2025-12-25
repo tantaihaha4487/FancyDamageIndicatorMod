@@ -27,33 +27,34 @@ public class TextFormatter {
      * @param entityName    Name of the damaged entity
      * @return A formatted Component
      */
+    /**
+     * Formats a floating point number. Removes trailing .0 if present.
+     */
+    private static String formatNumber(float value) {
+        if (value == (long) value) {
+            return String.format("%d", (long) value);
+        } else {
+            return String.format("%.1f", value);
+        }
+    }
+
     public static Component formatDamage(String format, float damage, float currentHealth,
             float maxHealth, String entityName) {
         String text = format
-                .replace("{damage}", String.format("%.1f", damage))
-                .replace("{currenthealth}", String.format("%.1f", Math.max(0, currentHealth)))
-                .replace("{maxhealth}", String.format("%.1f", maxHealth))
+                .replace("{damage}", formatNumber(damage))
+                .replace("{currenthealth}", formatNumber(Math.max(0, currentHealth)))
+                .replace("{maxhealth}", formatNumber(maxHealth))
                 .replace("{mobname}", entityName);
 
         return parseColorCodes(text);
     }
 
-    /**
-     * Formats a heal string with placeholders replaced.
-     * 
-     * @param format        The format string with placeholders
-     * @param healAmount    The heal amount
-     * @param currentHealth Current health after healing
-     * @param maxHealth     Maximum health
-     * @param entityName    Name of the healed entity
-     * @return A formatted Component
-     */
     public static Component formatHeal(String format, float healAmount, float currentHealth,
             float maxHealth, String entityName) {
         String text = format
-                .replace("{healamount}", String.format("%.1f", healAmount))
-                .replace("{currenthealth}", String.format("%.1f", currentHealth))
-                .replace("{maxhealth}", String.format("%.1f", maxHealth))
+                .replace("{healamount}", formatNumber(healAmount))
+                .replace("{currenthealth}", formatNumber(currentHealth))
+                .replace("{maxhealth}", formatNumber(maxHealth))
                 .replace("{mobname}", entityName);
 
         return parseColorCodes(text);

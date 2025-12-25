@@ -27,7 +27,18 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class HologramManager {
 
     private static final List<DamageHologram> activeHolograms = new CopyOnWriteArrayList<>();
-    public static final Map<Integer, UUID> entityOwners = new ConcurrentHashMap<>();
+    private static final Map<Integer, UUID> entityOwners = new ConcurrentHashMap<>();
+
+    /**
+     * Checks if the given player should be prevented from seeing the given entity.
+     */
+    public static boolean shouldHideFrom(int entityId, UUID playerId) {
+        if (!entityOwners.containsKey(entityId)) {
+            return false;
+        }
+        UUID owner = entityOwners.get(entityId);
+        return owner != null && !owner.equals(playerId);
+    }
 
     /**
      * Spawns a damage indicator hologram at the specified position.
@@ -84,7 +95,6 @@ public class HologramManager {
         // Track the hologram for animation and cleanup
         DamageHologram hologram = new DamageHologram(
                 textDisplay,
-                spawnPos,
                 type,
                 config.indicatorLifetimeTicks,
                 config.enableAnimation,

@@ -103,6 +103,9 @@ public class DamageListener {
      */
     private static boolean shouldIgnoreEntity(Entity entity) {
         // Always ignore players
+        if (entity instanceof Player)
+            return true;
+
         // Check blacklist
         String entityId = EntityType.getKey(entity.getType()).toString();
         if (ModConfig.isEntityBlacklisted(entityId))
@@ -113,52 +116,54 @@ public class DamageListener {
         return isIgnoredEntityType(type);
     }
 
+    private static final java.util.Set<EntityType<?>> IGNORED_ENTITY_TYPES = java.util.Set.of(
+            EntityType.ITEM_DISPLAY,
+            EntityType.BLOCK_DISPLAY,
+            EntityType.TEXT_DISPLAY,
+            EntityType.INTERACTION,
+            EntityType.PAINTING,
+            EntityType.LEASH_KNOT,
+            EntityType.ITEM,
+            EntityType.ITEM_FRAME,
+            EntityType.GLOW_ITEM_FRAME,
+            EntityType.COMMAND_BLOCK_MINECART,
+            EntityType.TNT_MINECART,
+            EntityType.SPAWNER_MINECART,
+            EntityType.HOPPER_MINECART,
+            EntityType.FURNACE_MINECART,
+            EntityType.CHEST_MINECART,
+            EntityType.MINECART,
+            EntityType.ARMOR_STAND,
+            EntityType.FIREWORK_ROCKET,
+            EntityType.FIREBALL,
+            EntityType.SMALL_FIREBALL,
+            EntityType.DRAGON_FIREBALL,
+            EntityType.SPLASH_POTION,
+            EntityType.LINGERING_POTION,
+            EntityType.EGG,
+            EntityType.ENDER_PEARL,
+            EntityType.END_CRYSTAL,
+            EntityType.EYE_OF_ENDER,
+            EntityType.AREA_EFFECT_CLOUD,
+            EntityType.SPECTRAL_ARROW,
+            EntityType.ARROW,
+            EntityType.FALLING_BLOCK,
+            EntityType.SHULKER_BULLET,
+            EntityType.FISHING_BOBBER,
+            EntityType.LIGHTNING_BOLT,
+            EntityType.TRIDENT,
+            EntityType.SNOWBALL,
+            EntityType.WITHER_SKULL,
+            EntityType.TNT,
+            EntityType.MARKER,
+            EntityType.EVOKER_FANGS,
+            EntityType.EXPERIENCE_BOTTLE,
+            EntityType.EXPERIENCE_ORB);
+
     /**
      * Checks if an entity type should be ignored.
      */
     private static boolean isIgnoredEntityType(EntityType<?> type) {
-        // Non-damageable and special entities to ignore
-        return type == EntityType.ITEM_DISPLAY
-                || type == EntityType.BLOCK_DISPLAY
-                || type == EntityType.TEXT_DISPLAY
-                || type == EntityType.INTERACTION
-                || type == EntityType.PAINTING
-                || type == EntityType.LEASH_KNOT
-                || type == EntityType.ITEM
-                || type == EntityType.ITEM_FRAME
-                || type == EntityType.GLOW_ITEM_FRAME
-                || type == EntityType.COMMAND_BLOCK_MINECART
-                || type == EntityType.TNT_MINECART
-                || type == EntityType.SPAWNER_MINECART
-                || type == EntityType.HOPPER_MINECART
-                || type == EntityType.FURNACE_MINECART
-                || type == EntityType.CHEST_MINECART
-                || type == EntityType.MINECART
-                || type == EntityType.ARMOR_STAND
-                || type == EntityType.FIREWORK_ROCKET
-                || type == EntityType.FIREBALL
-                || type == EntityType.SMALL_FIREBALL
-                || type == EntityType.DRAGON_FIREBALL
-                || type == EntityType.SPLASH_POTION
-                || type == EntityType.LINGERING_POTION
-                || type == EntityType.EGG
-                || type == EntityType.ENDER_PEARL
-                || type == EntityType.END_CRYSTAL
-                || type == EntityType.EYE_OF_ENDER
-                || type == EntityType.AREA_EFFECT_CLOUD
-                || type == EntityType.SPECTRAL_ARROW
-                || type == EntityType.ARROW
-                || type == EntityType.FALLING_BLOCK
-                || type == EntityType.SHULKER_BULLET
-                || type == EntityType.FISHING_BOBBER
-                || type == EntityType.LIGHTNING_BOLT
-                || type == EntityType.TRIDENT
-                || type == EntityType.SNOWBALL
-                || type == EntityType.WITHER_SKULL
-                || type == EntityType.TNT
-                || type == EntityType.MARKER
-                || type == EntityType.EVOKER_FANGS
-                || type == EntityType.EXPERIENCE_BOTTLE
-                || type == EntityType.EXPERIENCE_ORB;
+        return IGNORED_ENTITY_TYPES.contains(type);
     }
 }

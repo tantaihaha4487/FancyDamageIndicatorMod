@@ -11,8 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.UUID;
-
 @Mixin(ServerEntity.class)
 public class ServerEntityMixin {
 
@@ -23,13 +21,8 @@ public class ServerEntityMixin {
     @Inject(method = "addPairing", at = @At("HEAD"), cancellable = true)
     private void onAddPairing(ServerPlayer player, CallbackInfo ci) {
         // Check if this entity is a damage indicator with a specific owner
-        if (HologramManager.entityOwners.containsKey(entity.getId())) {
-            UUID owner = HologramManager.entityOwners.get(entity.getId());
-            // If owner is set, and this player is NOT the owner, cancel sending the packet
-            // This effectively hides the entity from this player
-            if (owner != null && !player.getUUID().equals(owner)) {
-                ci.cancel();
-            }
+        if (HologramManager.shouldHideFrom(entity.getId(), player.getUUID())) {
+            ci.cancel();
         }
     }
 }

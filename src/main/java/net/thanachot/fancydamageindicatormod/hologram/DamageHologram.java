@@ -1,7 +1,7 @@
 package net.thanachot.fancydamageindicatormod.hologram;
 
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.phys.Vec3;
+
 import com.mojang.math.Transformation;
 import org.joml.Vector3f;
 import org.joml.Quaternionf;
@@ -12,7 +12,7 @@ import org.joml.Quaternionf;
 public class DamageHologram {
 
     private final Display.TextDisplay entity;
-    private final Vec3 startPosition;
+
     private final HologramManager.IndicatorType type;
     private final int maxLifetime;
     private final boolean animated;
@@ -32,7 +32,7 @@ public class DamageHologram {
 
     public DamageHologram(
             Display.TextDisplay entity,
-            Vec3 startPosition,
+
             HologramManager.IndicatorType type,
             int maxLifetime,
             boolean animated,
@@ -42,7 +42,7 @@ public class DamageHologram {
             boolean fadeEnabled,
             int fadeStartTick) {
         this.entity = entity;
-        this.startPosition = startPosition;
+
         this.type = type;
         this.maxLifetime = maxLifetime;
         this.animated = animated;
@@ -62,6 +62,13 @@ public class DamageHologram {
     /**
      * Called every tick to update animation.
      */
+    private static final float OVERSHOOT_AMOUNT = 1.70158f;
+    private static final float ANIMATION_DURATION_TICKS = 4.0f;
+    private static final float DRAG_FACTOR = 0.91f;
+    private static final float TERMINAL_VELOCITY = -0.2f;
+
+    // ... inside class ...
+
     public void tick() {
         if (removed || !entity.isAlive()) {
             return;
@@ -70,28 +77,7 @@ public class DamageHologram {
         age++;
 
         if (animated) {
-            // Calculate animation progress factors
-            float scale = 1.0f;
-
-            // Elastic Pop-in animation (Back/Overshoot easing)
-            if (age <= 4) {
-                float t = age / 4.0f;
-                // Overshoot function: returns > 1.0 then settles to 1.0
-                // c1 = 1.70158 (amount of overshoot)
-                float c1 = 1.70158f;
-                float c3 = c1 + 1;
-                scale = 1 + c3 * (float) Math.pow(t - 1, 3) + c1 * (float) Math.pow(t - 1, 2);
-                // Ensure it starts at 0
-                if (age == 0)
-                    scale = 0;
-            }
-
-            // Fade/Shrink out animation
-            if (fadeEnabled && age > fadeStartTick) {
-                float t = (float) (age - fadeStartTick) / (maxLifetime - fadeStartTick);
-                t = Math.max(0, Math.min(1, t));
-                scale *= (1.0f - t);
-            }
+            float scale = calculateScale();
 
             // Physics Update (Fountain/Bounce)
             currentX += velX;
@@ -99,20 +85,18 @@ public class DamageHologram {
             currentZ += velZ;
 
             // Gravity
-            velY -= gravity; // Configurable gravity
+            velY -= gravity;
 
             // Drag (Air resistance)
-            velX *= 0.91f;
-            velZ *= 0.91f;
+            velX *= DRAG_FACTOR;
+            velZ *= DRAG_FACTOR;
 
             // Terminal velocity
-            if (velY < -0.2f) {
-                velY = -0.2f;
+            if (velY < TERMINAL_VELOCITY) {
+                velY = TERMINAL_VELOCITY;
             }
 
             // Use Transformation for smooth client-side interpolation
-            // We set the interpolation duration to 1 tick so it smoothly transitions to
-            // this new state
             entity.setTransformationInterpolationDuration(1);
 
             Vector3f translation = new Vector3f(currentX, currentY, currentZ);
@@ -122,6 +106,29 @@ public class DamageHologram {
 
             entity.setTransformation(new Transformation(translation, leftRot, scaleVec, rightRot));
         }
+    }
+
+    private float calculateScale() {
+        float scale = 1.0f;
+
+        // Elastic Pop-in animation (Back/Overshoot easing)
+        if (age <= ANIMATION_DURATION_TICKS) {
+            float t = age / ANIMATION_DURATION_TICKS;
+            float c3 = OVERSHOOT_AMOUNT + 1;
+            scale = 1 + c3 * (float) Math.pow(t - 1, 3) + OVERSHOOT_AMOUNT * (float) Math.pow(t - 1, 2);
+
+            // Ensure it starts at 0
+            if (age == 0)
+                scale = 0;
+        }
+
+        // Fade/Shrink out animation
+        if (fadeEnabled && age > fadeStartTick) {
+            float t = (float) (age - fadeStartTick) / (maxLifetime - fadeStartTick);
+            t = Math.max(0, Math.min(1, t));
+            scale *= (1.0f - t);
+        }
+        return scale;
     }
 
     /**

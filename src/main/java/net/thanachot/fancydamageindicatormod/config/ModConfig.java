@@ -28,11 +28,10 @@ public class ModConfig {
         public boolean showCriticalIndicators = true;
 
         // Format settings (supports legacy color codes with &)
-        public String damageFormat = "§c-{damage} §a[{currenthealth}/{maxhealth}❤]";
-        public String criticalDamageFormat = "§6§l✧ §c-{damage} §a[{currenthealth}/{maxhealth}❤]";
-        public String healFormat = "§b+{healamount} §a[{currenthealth}/{maxhealth}❤]";
+        public String damageFormat = "§c-{damage}";
+        public String criticalDamageFormat = "§6§l✧ -§c{damage}";
+        public String healFormat = "§a+{healamount}";
 
-        // Animation settings
         // Animation settings
         public boolean enableAnimation = true;
         public float bounceStrength = 0.05f; // Replaces riseSpeed
