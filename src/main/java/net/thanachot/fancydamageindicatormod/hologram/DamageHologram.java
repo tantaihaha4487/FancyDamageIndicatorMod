@@ -59,13 +59,11 @@ public class DamageHologram {
         this.velZ = (float) (Math.random() - 0.5f) * horizontalSpread;
     }
 
-    /**
-     * Called every tick to update animation.
-     */
     private static final float OVERSHOOT_AMOUNT = 1.70158f;
-    private static final float ANIMATION_DURATION_TICKS = 4.0f;
+    private static final float ANIMATION_DURATION_TICKS = 6.0f;
     private static final float DRAG_FACTOR = 0.91f;
     private static final float TERMINAL_VELOCITY = -0.2f;
+    private static final int INTERPOLATION_DURATION = 2; // Smooth out 20Hz ticks
 
     // ... inside class ...
 
@@ -97,7 +95,7 @@ public class DamageHologram {
             }
 
             // Use Transformation for smooth client-side interpolation
-            entity.setTransformationInterpolationDuration(1);
+            entity.setTransformationInterpolationDuration(INTERPOLATION_DURATION);
 
             Vector3f translation = new Vector3f(currentX, currentY, currentZ);
             Vector3f scaleVec = new Vector3f(scale, scale, scale);

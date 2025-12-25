@@ -22,7 +22,7 @@ public class ModConfig {
         public boolean enabled = true;
 
         // Indicator settings
-        public int indicatorLifetimeTicks = 30;
+        public int indicatorLifetimeTicks = 20;
         public boolean showHealIndicators = true;
         public boolean showDamageIndicators = true;
         public boolean showCriticalIndicators = true;
