@@ -1,0 +1,12 @@
+{
+    "config.fancydamageindicatormod.title": "Fancy Damage Indicator Settings",
+    "config.fancydamageindicatormod.enabled": "Enabled",
+    "config.fancydamageindicatormod.animation": "Animation",
+    "config.fancydamageindicatormod.heal_indicator": "Heal Indicators",
+    "config.fancydamageindicatormod.damage_indicator": "Damage Indicators",
+    "config.fancydamageindicatormod.critical_indicator": "Critical Indicators",
+    "config.fancydamageindicatormod.see_through": "See Through",
+    "config.fancydamageindicatormod.shadow": "Text Shadow",
+    "config.fancydamageindicatormod.lifetime": "Lifetime (ticks)",
+    "config.fancydamageindicatormod.scale": "Text Scale"
+}

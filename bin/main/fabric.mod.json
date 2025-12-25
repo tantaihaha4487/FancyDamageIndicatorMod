@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "fancydamageindicatormod",
+  "version": "${version}",
+  "name": "Fancy Damage Indicator",
+  "description": "Server-side damage indicators using Text Display holograms. Supports animated floating damage numbers with full configuration.",
+  "authors": [
+    "tantaihaha"
+  ],
+  "contact": {
+    "homepage": "https://github.com/tantaihaha/FancyDamageIndicator"
+  },
+  "license": "MIT",
+  "icon": "assets/fancydamageindicatormod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.thanachot.fancydamageindicatormod.FancyDamageIndicator"
+    ],
+    "modmenu": [
+      "net.thanachot.fancydamageindicatormod.config.ModMenuIntegration"
+    ],
+    "client": [
+      "net.thanachot.fancydamageindicatormod.client.FancyDamageIndicatorClient"
+    ]
+  },
+  "mixins": [
+    "fancydamageindicatormod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
